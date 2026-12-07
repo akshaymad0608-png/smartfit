@@ -12,6 +12,7 @@ const columns = [
       { label: 'Workouts', href: '/workouts' },
       { label: 'Nutrition', href: '/nutrition' },
       { label: 'Programs', href: '/programs' },
+      { label: 'Yoga Course', href: '/yoga-course' },
       { label: 'AI Coach', href: '/ai-coach' },
       { label: 'Blog', href: '/blog' },
     ],

@@ -5,6 +5,7 @@ All notable changes to FitSmart are documented here. Format based on [Keep a Cha
 ## [Unreleased] — 3D movement guide and focus muscles
 
 ### Added
+- **Yoga Foundations course** at `/yoga-course`: six beginner sessions (66 minutes) built from the nine poses already written up in `yogaPoses.ts`, with a follow-along player (timer, breath cue, safety note, previous/next, space to pause). Finished sessions are remembered in this browser only. Session data lives in `src/data/yogaCourse.ts`; the prerendered page reads the same file. The only real footage is the existing seated-breathing clip, shown after the last session.
 - **3D movement guide** on every workout page and every muscle page: a stylised 3D figure (three.js, built from primitives, no model file) that does the move on a loop with the working muscles glowing blue. Twenty-one movements, drag to turn, pauses when off screen, still pose for reduced-motion, flat-chart fallback without WebGL. three.js loads only on these pages (a separate 126 kB gzip chunk).
 - **Focus muscles** on every workout page: body charts for the muscle groups the workout trains, linking to the exercise pages (`focusMuscles` in `src/data/workouts.ts`).
 - Movement data lives in `src/features/motion3d/motions.ts` (two poses per rep in joint angles), so a move can be corrected by editing numbers.

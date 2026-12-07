@@ -29,6 +29,7 @@ export function Sitemap() {
         { to: '/exercises', label: 'Exercises by muscle group' },
         { to: '/nutrition', label: 'Nutrition guides' },
         { to: '/programs', label: 'Training programs' },
+        { to: '/yoga-course', label: 'Yoga course' },
         { to: '/ai-coach', label: 'AI coach' },
         { to: '/blog', label: 'Articles' },
       ],

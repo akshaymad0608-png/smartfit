@@ -380,6 +380,15 @@ const ROUTES = [
       'Six weeks of equipment-free HIIT and conditioning, five days a week, with follow-along timers and low-impact options for anyone whose joints do not love standard HIIT. Works in a living room, hotel room or dorm.',
   },
   {
+    path: '/yoga-course',
+    // title, description, intro and sections are filled from src/data/yogaCourse.ts below.
+    title: 'Free Yoga Course for Beginners — FitSmart',
+    keywords: 'yoga course for beginners, free yoga course, beginner yoga sequence, yoga at home, follow along yoga',
+    description: 'A free beginner yoga course with follow-along sessions.',
+    h1: 'A free yoga course, one session at a time',
+    intro: 'A free beginner yoga course.',
+  },
+  {
     path: '/ai-coach',
     title: 'Free Workout and Meal Plan Generator (AI Coach) — FitSmart',
     keywords: 'workout plan generator, meal plan generator, weekly workout schedule, 8 week fitness plan, AI coach, free workout generator',
@@ -737,6 +746,7 @@ const ROUTES = [
       { href: '/programs/hypertrophy-builder', label: 'Hypertrophy Builder' },
       { href: '/programs/home-shred', label: 'Home Shred' },
       { href: '/nutrition', label: 'Nutrition guides' },
+      { href: '/yoga-course', label: 'Free yoga course' },
       { href: '/ai-coach', label: 'AI fitness coach' },
       { href: '/blog', label: 'Articles' },
       { href: '/about', label: 'About FitSmart' },
@@ -833,6 +843,7 @@ const NAV =
   '<a href="/exercises">Exercises by Muscle</a> · ' +
   '<a href="/programs">Training programs</a> · ' +
   '<a href="/nutrition">Nutrition guides</a> · ' +
+  '<a href="/yoga-course">Yoga course</a> · ' +
   '<a href="/ai-coach">AI coach</a> · ' +
   '<a href="/blog">Articles</a> · ' +
   '<a href="/about">About</a> · ' +
@@ -887,6 +898,31 @@ programsIndex.sections = [...(programsIndex.sections || []), ...PROGRAMS_GUIDE.m
 
 const PROGRAMS = parseArray(contentSrc, 'export const programs: Program[] = [', 'content.ts');
 if (PROGRAMS.length < 4) throw new Error(`prerender: only ${PROGRAMS.length} programs parsed from content.ts`);
+
+// Yoga course route: built from the same data file the page and player use,
+// so the sessions, minutes and pose counts in the static HTML cannot drift.
+const yogaSrc = readFileSync('src/data/yogaCourse.ts', 'utf-8');
+globalThis.s = (pose, seconds, cue) => ({ pose, seconds, cue }); // helper the data file uses
+const YOGA_COURSE = parseArray(yogaSrc, 'export const yogaCourse: CourseSession[] = [', 'yogaCourse.ts');
+delete globalThis.s;
+if (YOGA_COURSE.length < 5) throw new Error(`prerender: only ${YOGA_COURSE.length} yoga sessions parsed from yogaCourse.ts`);
+{
+  const mins = (ses) => Math.round(ses.steps.reduce((n, st) => n + st.seconds, 0) / 60);
+  const total = YOGA_COURSE.reduce((n, ses) => n + mins(ses), 0);
+  const r = ROUTES.find((x) => x.path === '/yoga-course');
+  r.title = `Free Yoga Course for Beginners: ${YOGA_COURSE.length} Guided Sessions — FitSmart`;
+  r.description = `A free beginner yoga course: ${YOGA_COURSE.length} follow-along sessions, ${total} minutes in total, with every pose explained. No sign-up, no equipment but a mat.`;
+  r.intro = `${YOGA_COURSE.length} guided sessions, ${total} minutes in total. Each pose has a timer, a breath cue and a safety note, and the sessions run in your browser with no sign-up. All you need is a mat. Do the sessions in order: the first four build up to the full Sunrise flow.`;
+  r.sections = [
+    { h2: 'The sessions', points: YOGA_COURSE.map((ses, i) => `Session ${i + 1}: ${ses.title} (${mins(ses)} min, ${ses.focus.toLowerCase()}): ${ses.summary}`) },
+    { h2: 'Practise safely', points: [
+      'Move only as far as feels comfortable; pain is a signal to ease off or skip the pose',
+      'Bend your knees in folds and downward dog if your back or hamstrings feel tight',
+      'Use a folded blanket under your knees or hips, and a block or cushion to make poses easier',
+      'If you are pregnant, injured or managing a health condition, ask your doctor which poses suit you first',
+    ] },
+  ];
+}
 
 const musclesSrc = readFileSync('src/data/muscles.ts', 'utf-8');
 const MUSCLE_GROUPS = parseArray(musclesSrc, 'export const muscleGroups: MuscleGroup[] = [', 'muscles.ts');
