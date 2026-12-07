@@ -12,7 +12,7 @@ export const site = {
   // Indian foods, so the locale should say so rather than default to en_US.
   locale: 'en_IN',
   twitter: '',
-  themeColor: '#3B82F6',
+  themeColor: '#2F6F3E',
   keywords: [
     'fitness',
     'fitness website',

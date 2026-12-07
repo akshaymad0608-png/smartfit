@@ -107,7 +107,7 @@ function StepsTile() {
         <Badge tone={pct >= 1 ? 'secondary' : 'primary'}>{pct >= 1 ? 'Goal hit!' : `${Math.round(pct * 100)}%`}</Badge>
       </div>
       <div className="mt-4 flex items-center gap-5">
-        <Ring pct={pct} color="#3B82F6">
+        <Ring pct={pct} color="#2F6F3E">
           <span className="text-lg font-extrabold text-heading">{steps.toLocaleString()}</span>
           <span className="text-[11px] text-muted">/ {STEP_GOAL.toLocaleString()}</span>
         </Ring>
@@ -259,7 +259,7 @@ function WaterTile() {
       </div>
 
       <div className="mt-4 flex flex-wrap items-center gap-5">
-        <Ring pct={pct} color="#3B82F6" size={80} stroke={7}>
+        <Ring pct={pct} color="#2F6F3E" size={80} stroke={7}>
           <span className="text-base font-extrabold text-heading">{glasses}</span>
           <span className="text-[10px] text-muted">/ {WATER_GOAL} glasses</span>
         </Ring>

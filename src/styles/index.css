@@ -14,37 +14,43 @@
   --font-sans:
     'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 
-  /* Brand scale */
-  --color-primary-50: #eff6ff;
-  --color-primary-100: #dbeafe;
-  --color-primary-200: #bfdbfe;
-  --color-primary-300: #93c5fd;
-  --color-primary-400: #60a5fa;
-  --color-primary-500: #3b82f6;
-  --color-primary-600: #2563eb;
-  --color-primary-700: #1d4ed8;
-  --color-primary: #3b82f6;
+  /* Brand scale: forest green on sage */
+  --color-primary-50: #f1f7ef;
+  --color-primary-100: #deecda;
+  --color-primary-200: #c3dcbc;
+  --color-primary-300: #9cc493;
+  --color-primary-400: #6fa766;
+  --color-primary-500: #458a52;
+  --color-primary-600: #2f6f3e;
+  --color-primary-700: #245a33;
+  --color-primary: #2f6f3e;
 
-  --color-secondary-50: #ecfdf5;
-  --color-secondary-100: #d1fae5;
-  --color-secondary-400: #34d399;
-  --color-secondary-500: #10b981;
-  --color-secondary-600: #059669;
-  --color-secondary: #10b981;
+  --color-secondary-50: #f4f8e9;
+  --color-secondary-100: #e4efc9;
+  --color-secondary-400: #a3c45a;
+  --color-secondary-500: #6f9433;
+  --color-secondary-600: #5a7c28;
+  --color-secondary: #5a7c28;
 
-  --color-accent-400: #fbbf24;
-  --color-accent-500: #f59e0b;
-  --color-accent: #f59e0b;
+  --color-accent-400: #f6a54a;
+  --color-accent-500: #ee8420;
+  --color-accent: #d9701a;
 
   /* Semantic tokens — light theme defaults */
-  --color-surface: #fafaf8;
-  --color-surface-muted: #f4f4f0;
-  --color-card: #ffffff;
-  --color-heading: #111827;
-  --color-body: #374151;
-  --color-muted: #6b7280;
-  --color-line: #e5e7eb;
-  --color-ring: #3b82f6;
+  --color-surface: #eef3ea;
+  --color-surface-muted: #e3ebdf;
+  --color-card: #fbfcf9;
+  --color-heading: #16301f;
+  --color-body: #394a3e;
+  --color-muted: #566a5b;
+  --color-line: #d2dfcd;
+  --color-ring: #2f6f3e;
+  --color-pale: #deebd2;
+  --color-cream: #f6ecd9;
+  --wash-a: #c3dcbc;
+  --wash-b: #f6ecd9;
+  --grad-a: #2f6f3e;
+  --grad-b: #5a7c28;
 
   /* Typography scale */
   --text-hero: clamp(2.75rem, 6vw, 4rem); /* up to 64px */
@@ -62,11 +68,12 @@
   --radius-xl: 1rem;
   --radius-2xl: 1.25rem;
   --radius-3xl: 1.75rem;
+  --radius-4xl: 2.25rem;
 
   /* Elevation — soft, premium */
-  --shadow-soft: 0 1px 2px rgba(17, 24, 39, 0.04), 0 4px 16px -4px rgba(17, 24, 39, 0.08);
-  --shadow-card: 0 2px 4px rgba(17, 24, 39, 0.04), 0 12px 32px -8px rgba(17, 24, 39, 0.1);
-  --shadow-lift: 0 8px 40px -8px rgba(37, 99, 235, 0.18);
+  --shadow-soft: 0 1px 2px rgba(22, 48, 31, 0.04), 0 4px 16px -4px rgba(22, 48, 31, 0.1);
+  --shadow-card: 0 2px 4px rgba(22, 48, 31, 0.04), 0 14px 34px -10px rgba(22, 48, 31, 0.16);
+  --shadow-lift: 0 10px 36px -10px rgba(47, 111, 62, 0.35);
 
   /* Motion */
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
@@ -74,18 +81,25 @@
 
 /* Dark theme token overrides */
 .dark {
-  --color-surface: #0b1220;
-  --color-surface-muted: #111a2e;
-  --color-card: #131c2e;
-  --color-heading: #f8fafc;
-  --color-body: #cbd5e1;
-  --color-muted: #94a3b8;
-  --color-line: #253045;
-  --color-ring: #60a5fa;
+  --color-primary: #3f8a50;
+  --color-surface: #0d1a12;
+  --color-surface-muted: #12231a;
+  --color-card: #162a1e;
+  --color-heading: #f1f7ee;
+  --color-body: #c8d8c7;
+  --color-muted: #94aa97;
+  --color-line: #28402f;
+  --color-ring: #7fbf86;
+  --color-pale: #1c3524;
+  --color-cream: #2a2a1c;
+  --wash-a: #1b3a26;
+  --wash-b: #20241a;
+  --grad-a: #86c88f;
+  --grad-b: #c2dc7c;
 
   --shadow-soft: 0 1px 2px rgba(0, 0, 0, 0.4), 0 4px 16px -4px rgba(0, 0, 0, 0.5);
   --shadow-card: 0 2px 4px rgba(0, 0, 0, 0.4), 0 12px 32px -8px rgba(0, 0, 0, 0.55);
-  --shadow-lift: 0 8px 40px -8px rgba(96, 165, 250, 0.28);
+  --shadow-lift: 0 8px 40px -8px rgba(127, 191, 134, 0.25);
 }
 
 @layer base {
@@ -100,6 +114,10 @@
 
   body {
     background-color: var(--color-surface);
+    background-image:
+      radial-gradient(60rem 36rem at 12% -8%, color-mix(in srgb, var(--wash-a) 55%, transparent), transparent 70%),
+      radial-gradient(48rem 30rem at 100% 8%, color-mix(in srgb, var(--wash-b) 70%, transparent), transparent 70%);
+    background-attachment: fixed;
     color: var(--color-body);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
@@ -151,8 +169,8 @@
   .text-gradient {
     background-image: linear-gradient(
       120deg,
-      var(--color-primary) 0%,
-      var(--color-secondary) 100%
+      var(--grad-a) 0%,
+      var(--grad-b) 100%
     );
     -webkit-background-clip: text;
     background-clip: text;
