@@ -1106,7 +1106,7 @@ for (const group of MUSCLE_GROUPS) {
     h1: `${group.label} exercises`,
     intro: guide.intro,
     sections: [
-      { h2: `${group.label} exercises with form cues`, points: group.exercises.map((e) => `${e.name}: ${MUSCLE_CUES[e.name] || 'Move through a full range of motion under control.'}`) },
+      { h2: `${group.label} exercises with form cues`, points: group.exercises.map((e) => `${e.name}: ${MUSCLE_CUES[e.name] || 'Move through a full range of motion under control.'}${e.note ? ` Note: ${e.note}` : ''}`) },
       { h2: '3D movement guide', points: group.exercises.filter((e) => EXERCISE_MOTION[e.name]).map((e) => `${e.name}: 3D figure, ${lc} glow as they work`) },
       { h2: `How to train ${lc}`, points: guide.howToTrain },
       { h2: 'Common mistakes', points: guide.mistakes },

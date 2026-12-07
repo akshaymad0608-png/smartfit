@@ -37,8 +37,8 @@ export const workouts: Workout[] = [
     tips: ['Keep your core braced', 'Prioritise form over speed', 'Breathe out on exertion'],
     videos: [
       { title: 'Push-ups', src: '/videos/exercises/chest-pushups.mp4', motion: 'pushup', muscles: ['chest', 'triceps', 'shoulders'] },
-      { title: 'Plank', src: '/videos/exercises/abs-plank.mp4', motion: 'plank', muscles: ['abs', 'shoulders'] },
-      { title: 'Lunges', src: '/videos/exercises/glutes-lunges-alt.mp4', motion: 'lunge', muscles: ['glutes', 'quads'] },
+      { title: 'Plank up-downs', src: '/videos/exercises/abs-plank.mp4', motion: 'plank', muscles: ['abs', 'shoulders'] },
+      { title: 'Twisting lunge and leg lift', src: '/videos/exercises/glutes-lunges-alt.mp4', motion: 'lunge', muscles: ['glutes', 'quads'] },
     ],
     focusMuscles: ['chest', 'triceps', 'abs', 'quads', 'glutes'],
     alsoIn: ['weight-loss'],
@@ -126,7 +126,7 @@ export const workouts: Workout[] = [
     videos: [
       { title: 'Goblet squat', src: '/videos/exercises/quads-squats.mp4', motion: 'squat', muscles: ['quads', 'glutes'] },
       { title: 'Leg press', src: '/videos/muscles/quads.mp4', motion: 'squat', muscles: ['quads', 'glutes'] },
-      { title: 'Lunges', src: '/videos/exercises/glutes-lunges-alt.mp4', motion: 'lunge', muscles: ['glutes', 'quads'] },
+      { title: 'Twisting lunge and leg lift', src: '/videos/exercises/glutes-lunges-alt.mp4', motion: 'lunge', muscles: ['glutes', 'quads'] },
       { title: 'Leg curl', src: '/videos/exercises/hamstrings-leg-curl.mp4', motion: 'legCurl', muscles: ['hamstrings'] },
     ],
     focusMuscles: ['quads', 'glutes', 'hamstrings'],

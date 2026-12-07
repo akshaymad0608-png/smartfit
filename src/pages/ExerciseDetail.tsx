@@ -100,6 +100,9 @@ export default function ExerciseDetail() {
                   <p className="mt-2 text-sm leading-relaxed text-muted">
                     {exerciseCues[ex.name] ?? 'Move through a full range of motion under control.'}
                   </p>
+                  {ex.note && (
+                    <p className="mt-2 rounded-lg bg-surface-muted px-3 py-2 text-xs text-muted">{ex.note}</p>
+                  )}
                 </div>
               </Card>
             </Reveal>

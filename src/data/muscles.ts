@@ -1,6 +1,8 @@
 export interface Exercise {
   name: string;
   video: string;
+  /** Honest caption when the clip shows a variation of the named exercise. */
+  note?: string;
 }
 
 export interface MuscleGroup {
@@ -119,7 +121,11 @@ export const muscleGroups: MuscleGroup[] = [
     exercises: [
       { name: 'Seated Dumbbell Twist', video: '/videos/muscles/abs.mp4' },
       { name: 'Seated Leg Raises', video: '/videos/exercises/abs-crunches.mp4' },
-      { name: 'Plank', video: '/videos/exercises/abs-plank.mp4' },
+      {
+        name: 'Plank',
+        video: '/videos/exercises/abs-plank.mp4',
+        note: 'This clip shows plank up-downs (moving between forearm and hand plank). The cues below describe the standard static plank.',
+      },
     ],
   },
   {
@@ -149,7 +155,11 @@ export const muscleGroups: MuscleGroup[] = [
     video: '/videos/exercises/glutes-lunges-alt.mp4',
     image: '/images/muscles/glutes.jpg',
     exercises: [
-      { name: 'Lunges', video: '/videos/exercises/glutes-lunges-alt.mp4' },
+      {
+        name: 'Lunges',
+        video: '/videos/exercises/glutes-lunges-alt.mp4',
+        note: 'This clip shows a twisting lunge flowing into a leg lift, a mobility warm-up. The cues below describe a standard lunge.',
+      },
       { name: 'Donkey Kicks', video: '/videos/exercises/glutes-donkey-kicks.mp4' },
     ],
   },
