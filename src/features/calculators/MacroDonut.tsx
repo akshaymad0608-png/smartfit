@@ -2,9 +2,9 @@ import { motion } from 'framer-motion';
 import type { Macros } from './formulas';
 
 const COLORS = {
-  protein: '#3B82F6',
-  carbs: '#10B981',
-  fat: '#F59E0B',
+  protein: '#2F6F3E',
+  carbs: '#9DBF55',
+  fat: '#EE8420',
 };
 
 /** Animated SVG donut showing macro calorie split. */

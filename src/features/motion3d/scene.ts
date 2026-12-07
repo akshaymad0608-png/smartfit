@@ -11,7 +11,7 @@ const rad = (d: number) => (d * Math.PI) / 180;
 
 const BODY = 0xe9eef7;
 const MUSCLE = 0xc3cee3;
-const HIGHLIGHT = 0x3b82f6;
+const HIGHLIGHT = 0x458a52;
 const GLOW = 0x1d4ed8;
 
 export const MUSCLE_KEYS = [
@@ -87,7 +87,7 @@ export function createFigureScene(canvas: HTMLCanvasElement, options: { preserve
   floor.rotation.x = -Math.PI / 2;
   floor.position.y = -0.002;
   scene.add(floor);
-  const ringMat = new THREE.MeshBasicMaterial({ color: 0x3b82f6, transparent: true, opacity: 0.25 });
+  const ringMat = new THREE.MeshBasicMaterial({ color: 0x458a52, transparent: true, opacity: 0.25 });
   const ring = new THREE.Mesh(new THREE.RingGeometry(1.0, 1.05, 64), ringMat);
   ring.rotation.x = -Math.PI / 2;
   scene.add(ring);

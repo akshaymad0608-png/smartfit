@@ -31,15 +31,15 @@ function LineChart({ data }: { data: number[] }) {
     <svg viewBox={`0 0 ${w} ${h}`} className="w-full" role="img" aria-label="Weight progress chart">
       <defs>
         <linearGradient id="lc" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#3B82F6" stopOpacity="0.25" />
-          <stop offset="100%" stopColor="#3B82F6" stopOpacity="0" />
+          <stop offset="0%" stopColor="#2F6F3E" stopOpacity="0.25" />
+          <stop offset="100%" stopColor="#2F6F3E" stopOpacity="0" />
         </linearGradient>
       </defs>
       <path d={area} fill="url(#lc)" />
       <motion.path
         d={path}
         fill="none"
-        stroke="#3B82F6"
+        stroke="#2F6F3E"
         strokeWidth="3"
         strokeLinecap="round"
         initial={{ pathLength: 0 }}
@@ -48,7 +48,7 @@ function LineChart({ data }: { data: number[] }) {
         transition={{ duration: 1.2, ease: 'easeOut' }}
       />
       {data.map((v, i) => (
-        <circle key={i} cx={x(i)} cy={y(v)} r="3" fill="#3B82F6" />
+        <circle key={i} cx={x(i)} cy={y(v)} r="3" fill="#2F6F3E" />
       ))}
     </svg>
   );
