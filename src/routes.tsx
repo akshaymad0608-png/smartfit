@@ -24,6 +24,7 @@ const Calculators = lazy(() => import('@/pages/Calculators'));
 const CalculatorDetail = lazy(() => import('@/pages/CalculatorDetail'));
 const Programs = lazy(() => import('@/pages/Programs'));
 const ProgramDetail = lazy(() => import('@/pages/ProgramDetail'));
+const YogaCourse = lazy(() => import('@/pages/YogaCourse'));
 const AICoach = lazy(() => import('@/pages/AICoach'));
 const Blog = lazy(() => import('@/pages/Blog'));
 const BlogDetail = lazy(() => import('@/pages/BlogDetail'));
@@ -47,6 +48,7 @@ export function AppRoutes() {
         <Route path="/calculators/:slug" element={<CalculatorDetail />} />
         <Route path="/programs" element={<Programs />} />
         <Route path="/programs/:slug" element={<ProgramDetail />} />
+        <Route path="/yoga-course" element={<YogaCourse />} />
         <Route path="/ai-coach" element={<AICoach />} />
         <Route path="/blog" element={<Blog />} />
         <Route path="/blog/:slug" element={<BlogDetail />} />

@@ -218,6 +218,13 @@ export default function WorkoutDetail() {
               Move through them in this order, matching each movement to your breath. Never push
               into pain; use a blanket or block to make any pose easier.
             </p>
+            <p className="mt-2 text-sm text-body">
+              Prefer a timer and a guide?{' '}
+              <Link to="/yoga-course" className="font-semibold text-primary hover:underline">
+                Follow the free six-session yoga course
+              </Link>
+              .
+            </p>
             <div className="mt-6 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
               {workout.poses
                 .map((id) => yogaPoses.find((p) => p.id === id))
