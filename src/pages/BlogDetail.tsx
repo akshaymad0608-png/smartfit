@@ -9,6 +9,7 @@ import { PageTransition } from '@/components/motion/PageTransition';
 import { Seo } from '@/seo/Seo';
 import { breadcrumbSchema, articleSchema } from '@/seo/schema';
 import { blogPosts } from '@/data/content';
+import { AffiliateBox } from '@/components/cards/AffiliateBox';
 
 /**
  * A single article, given its own URL.
@@ -103,6 +104,8 @@ export default function BlogDetail() {
                   ))}
                 </div>
               )}
+
+              <AffiliateBox slug={post.slug} />
 
               <div className="mt-8 flex flex-wrap gap-2">
                 {post.tags.map((t) => (
