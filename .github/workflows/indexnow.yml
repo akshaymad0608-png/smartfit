@@ -1,0 +1,27 @@
+name: IndexNow
+
+# Pings IndexNow (Bing, Yandex and the other participating engines) with every
+# URL in public/sitemap.xml after each push to main. Before this, the only way
+# to submit was running indexnow.sh by hand, so changed pages were never
+# submitted and Ahrefs kept reporting "Changed pages not submitted to IndexNow".
+# Google does not use IndexNow.
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'public/**'
+      - 'src/**'
+      - 'prerender.mjs'
+  workflow_dispatch:
+
+jobs:
+  indexnow:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # Vercel builds on its own after the push. Give it time to publish so the
+      # engines can fetch the pages they were just told about.
+      - name: Wait for the deploy
+        run: sleep 180
+      - name: Submit sitemap URLs
+        run: bash indexnow.sh
