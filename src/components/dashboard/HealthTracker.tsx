@@ -92,7 +92,10 @@ function StepsTile() {
   const [manualSteps, setManualSteps] = useLocalStorage<number>(`fs-steps-${todayKey()}`, 0);
   const fit = useGoogleFitSteps();
 
-  const steps = fit.connected ? fit.steps : manualSteps;
+  // Use Google Fit only once it has delivered a number. A connection that never
+  // synced would otherwise pin the tile at 0 and hide the manual buttons.
+  const fitWorking = fit.connected && fit.lastSynced !== null;
+  const steps = fitWorking ? fit.steps : manualSteps;
   const pct = steps / STEP_GOAL;
   const kcal = Math.round(steps * 0.04);
   const add = (n: number) => setManualSteps((s) => Math.max(0, s + n));
@@ -136,11 +139,17 @@ function StepsTile() {
                 </button>
               </div>
               <p className="mt-2 text-[11px] text-muted">
-                Synced from Google Fit{fit.lastSynced ? ` · ${timeAgo(fit.lastSynced)}` : ''}
+                {fit.lastSynced
+                  ? `Synced from Google Fit · ${timeAgo(fit.lastSynced)}`
+                  : syncing
+                    ? 'Connecting to Google Fit…'
+                    : 'Google Fit has not synced yet. Log steps by hand below.'}
               </p>
               {fit.error && <p className="mt-1 text-[11px] text-red-500">{fit.error}</p>}
             </div>
-          ) : (
+          ) : null}
+
+          {!fitWorking && (
             <div className="mt-3">
               <div className="flex flex-wrap gap-2">
                 {[500, 1000, 2000].map((n) => (
@@ -160,15 +169,19 @@ function StepsTile() {
                   <RotateCcw size={14} />
                 </button>
               </div>
-              <button
-                onClick={() => void fit.connect()}
-                disabled={syncing}
-                className="mt-2 inline-flex items-center gap-1.5 text-xs font-semibold text-primary hover:underline disabled:opacity-60"
-              >
-                <Link2 size={12} />
-                {syncing ? 'Connecting…' : 'Auto-count with Google Fit'}
-              </button>
-              {fit.error && <p className="mt-1 text-[11px] text-red-500">{fit.error}</p>}
+              {!fit.connected && (
+                <button
+                  onClick={() => void fit.connect()}
+                  disabled={syncing}
+                  className="mt-2 inline-flex items-center gap-1.5 text-xs font-semibold text-primary hover:underline disabled:opacity-60"
+                >
+                  <Link2 size={12} />
+                  {syncing ? 'Connecting…' : 'Auto-count with Google Fit'}
+                </button>
+              )}
+              {!fit.connected && fit.error && (
+                <p className="mt-1 text-[11px] text-red-500">{fit.error}</p>
+              )}
             </div>
           )}
         </div>
@@ -337,7 +350,8 @@ function SleepTile() {
  */
 export function HealthTracker() {
   const dateLabel = useMemo(
-    () => new Date().toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long' }),
+    () =>
+      new Date().toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long' }),
     [],
   );
 
