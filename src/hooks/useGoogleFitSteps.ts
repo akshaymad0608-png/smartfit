@@ -126,7 +126,7 @@ export function useGoogleFitSteps() {
           );
         } else if (message.includes('Failed to fetch')) {
           setError(
-            "Couldn't reach Google Fit — this usually means the request was blocked (CORS) rather than a bad token.",
+            "Couldn't reach Google Fit. The request was blocked by the browser or the network failed. You can log steps by hand below.",
           );
         } else {
           setError(message);
