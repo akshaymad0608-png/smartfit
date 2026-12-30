@@ -66,7 +66,8 @@ export function articleSchema(a: {
   description: string;
   path: string;
   date: string;
-  author: string;
+  /** Person who wrote it. Leave out for guides published under the FitSmart name. */
+  author?: string;
 }) {
   return {
     '@context': 'https://schema.org',
@@ -74,7 +75,9 @@ export function articleSchema(a: {
     headline: a.title,
     description: a.description,
     datePublished: a.date,
-    author: { '@type': 'Person', name: a.author },
+    author: a.author
+      ? { '@type': 'Person', name: a.author }
+      : { '@type': 'Organization', name: site.name, url: site.url },
     publisher: {
       '@type': 'Organization',
       name: site.name,

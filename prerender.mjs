@@ -1094,6 +1094,9 @@ const MUSCLE_CUES = parseObject(guidesSrc, 'export const exerciseCues: Record<st
 const EXERCISE_MOTION = parseObject(readFileSync('src/features/motion3d/motions.ts', 'utf-8'), 'export const EXERCISE_MOTION: Record<string, string> = {', 'motions.ts');
 const MUSCLE_GUIDES = parseObject(guidesSrc, 'export const muscleGuides: Record<string, MuscleGuide> = {', 'muscleGuides.ts');
 
+const GUIDES_PUBLISHED = guidesSrc.match(/export const muscleGuidesPublished = '(\d{4}-\d{2}-\d{2})'/)?.[1];
+if (!GUIDES_PUBLISHED) throw new Error('prerender: no muscleGuidesPublished date in muscleGuides.ts');
+
 for (const group of MUSCLE_GROUPS) {
   const guide = MUSCLE_GUIDES[group.key];
   if (!guide) throw new Error(`prerender: no guide for muscle group ${group.key}`);
@@ -1104,6 +1107,7 @@ for (const group of MUSCLE_GROUPS) {
     keywords: `${lc} exercises, ${lc} workout, how to train ${lc}, gym exercises`,
     description: `Best ${lc} exercises with form cues, demo videos, how many sets and reps to do, and the mistakes to avoid. Free, no sign-up.`,
     h1: `${group.label} exercises`,
+    published: GUIDES_PUBLISHED,
     intro: guide.intro,
     sections: [
       { h2: `${group.label} exercises with form cues`, points: group.exercises.map((e) => `${e.name}: ${MUSCLE_CUES[e.name] || 'Move through a full range of motion under control.'}${e.note ? ` Note: ${e.note}` : ''}`) },
@@ -1222,6 +1226,24 @@ function pageSchema(route) {
       ...(post.image ? { image: `${SITE}${post.image}` } : {}),
     });
   }
+  // Muscle-group guides are articles too, published under the site's name.
+  // ExerciseDetail.tsx emits the same through <Seo schema>.
+  if (route.published) {
+    graph.push({
+      '@context': 'https://schema.org',
+      '@type': 'Article',
+      headline: route.h1,
+      description: route.description,
+      datePublished: route.published,
+      author: { '@type': 'Organization', name: 'FitSmart', url: SITE },
+      publisher: {
+        '@type': 'Organization',
+        name: 'FitSmart',
+        logo: { '@type': 'ImageObject', url: `${SITE}/logo.png` },
+      },
+      mainEntityOfPage: url,
+    });
+  }
   if (route.faq?.length) {
     graph.push({
       '@context': 'https://schema.org',
@@ -1284,6 +1306,9 @@ for (const route of ROUTES) {
     `<div id="prerender-seo" style="max-width:760px;margin:0 auto;padding:48px 20px;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif">` +
     `<h1 style="font-size:30px;line-height:1.2;margin:0 0 14px">${esc(route.h1)}</h1>` +
     `<p style="font-size:17px;line-height:1.6;color:#444">${esc(route.intro)}</p>` +
+    (route.published
+      ? `<p style="font-size:14px;color:#666">Published <time datetime="${route.published}">${new Date(route.published).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' })}</time> by FitSmart</p>`
+      : '') +
     `${articleHtml(route)}${linksHtml}${sectionsHtml}${NAV}</div>`;
   html = html.replace(/<div id="prerender-seo"[\s\S]*?<\/nav><\/div>/, seoBlock);
 
