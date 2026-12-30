@@ -6,9 +6,9 @@ import { Card } from '@/components/ui/Card';
 import { Reveal } from '@/components/motion/Reveal';
 import { PageTransition } from '@/components/motion/PageTransition';
 import { Seo } from '@/seo/Seo';
-import { breadcrumbSchema, faqSchema } from '@/seo/schema';
+import { articleSchema, breadcrumbSchema, faqSchema } from '@/seo/schema';
 import { muscleGroups, posterFor, videoFitClass } from '@/data/muscles';
-import { exerciseCues, muscleGuides } from '@/data/muscleGuides';
+import { exerciseCues, muscleGuides, muscleGuidesPublished } from '@/data/muscleGuides';
 import { MuscleDiagram } from '@/components/illustrations/MuscleDiagram';
 import { MotionGuide } from '@/features/motion3d/MotionGuide';
 import { APPROXIMATE_MOTION, EXERCISE_MOTION } from '@/features/motion3d/motions';
@@ -27,6 +27,13 @@ export default function ExerciseDetail() {
   if (!group || !guide) return <Navigate to="/exercises" replace />;
 
   const label = group.label;
+  const description = `Best ${label.toLowerCase()} exercises with form cues, demo videos, how many sets and reps to do, and the mistakes to avoid. Free, no sign-up.`;
+  const published = new Date(muscleGuidesPublished).toLocaleDateString('en-US', {
+    month: 'long',
+    day: 'numeric',
+    year: 'numeric',
+    timeZone: 'UTC',
+  });
   const others = muscleGroups.filter((m) => m.key !== group.key);
   const moves = group.exercises
     .filter((e) => EXERCISE_MOTION[e.name])
@@ -41,7 +48,7 @@ export default function ExerciseDetail() {
     <PageTransition>
       <Seo
         title={`${label} Exercises — Form Cues, Sets and Reps`}
-        description={`Best ${label.toLowerCase()} exercises with form cues, demo videos, how many sets and reps to do, and the mistakes to avoid. Free, no sign-up.`}
+        description={description}
         path={`/exercises/${group.key}`}
         keywords={[`${label.toLowerCase()} exercises`, `${label.toLowerCase()} workout`, `how to train ${label.toLowerCase()}`, 'gym exercises']}
         schema={[
@@ -50,6 +57,12 @@ export default function ExerciseDetail() {
             { name: 'Exercises', path: '/exercises' },
             { name: `${label} exercises`, path: `/exercises/${group.key}` },
           ]),
+          articleSchema({
+            title: `${label} exercises`,
+            description,
+            path: `/exercises/${group.key}`,
+            date: muscleGuidesPublished,
+          }),
           faqSchema(guide.faqs.map((f) => ({ question: f.question, answer: f.answer }))),
         ]}
       />
@@ -62,6 +75,9 @@ export default function ExerciseDetail() {
       />
 
       <Section spacing="md">
+        <p className="mb-6 text-sm text-muted">
+          Published <time dateTime={muscleGuidesPublished}>{published}</time> by FitSmart
+        </p>
         <div className="mb-10 flex items-center gap-6 rounded-3xl border border-line bg-card p-5 sm:max-w-md">
           <MuscleDiagram muscle={group.key} className="h-40 w-40 shrink-0 rounded-2xl bg-surface-muted" />
           <p className="text-sm text-muted">

@@ -18,6 +18,9 @@ export interface MuscleGuide {
   faqs: { question: string; answer: string }[];
 }
 
+/** Date the guides went live; update it when the advice itself changes. prerender.mjs reads it too. */
+export const muscleGuidesPublished = '2026-11-09';
+
 /** One-line form cue per exercise name (matches data/muscles.ts names). */
 export const exerciseCues: Record<string, string> = {
   'Chest Press Machine':
