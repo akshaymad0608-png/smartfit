@@ -88,6 +88,8 @@ export interface Program {
 export interface BlogSection {
   heading: string;
   paragraphs: string[];
+  /** Optional table shown under the paragraphs. The first column is the row label. */
+  table?: { caption: string; head: string[]; rows: string[][] };
 }
 
 export interface BlogPost {
@@ -103,6 +105,9 @@ export interface BlogPost {
   image: string;
   /** Full article body, section by section. Optional so nothing breaks if a post ever ships without one. */
   body?: BlogSection[];
+  /** Date of the last real change to the text, when it differs from `date`. */
+  updated?: string;
+  faqs?: Faq[];
 }
 
 export interface Faq {

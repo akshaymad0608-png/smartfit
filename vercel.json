@@ -3,6 +3,18 @@
   "framework": "vite",
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
+  "redirects": [
+    {
+      "source": "/blog/indian-diet-muscle-gain",
+      "destination": "/blog/indian-veg-diet-plan-muscle-gain",
+      "permanent": true
+    },
+    {
+      "source": "/protein-for-vegetarians-india.html",
+      "destination": "/blog/how-much-protein-per-day-india",
+      "permanent": true
+    }
+  ],
   "rewrites": [{ "source": "/((?!.*\\.).*)", "destination": "/index.html" }],
   "headers": [
     {
