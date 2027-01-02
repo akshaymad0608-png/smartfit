@@ -45,6 +45,8 @@ export const CALCULATOR_TAB: Record<string, 'body' | 'energy' | 'nutrition'> = {
 
 export interface CalculatorSource {
   label: string;
+  /** Where to read it. Left out when no open page has been checked. */
+  url?: string;
 }
 
 /**
@@ -54,16 +56,16 @@ export interface CalculatorSource {
 export const CALCULATOR_SOURCES: Record<string, CalculatorSource[]> = {
   bmi: [
     { label: 'WHO — BMI classification (international cut-offs)' },
-    { label: 'WHO Expert Consultation, Lancet 2004 — appropriate BMI for Asian populations' },
-    { label: 'Misra et al., 2009 — consensus statement for Asian Indians (overweight from 23, obese from 25)' },
+    { label: 'WHO Expert Consultation, Lancet 2004 — appropriate BMI for Asian populations', url: 'https://pubmed.ncbi.nlm.nih.gov/14726171/' },
+    { label: 'Misra et al., 2009 — consensus statement for Asian Indians (overweight from 23, obese from 25)', url: 'https://pubmed.ncbi.nlm.nih.gov/19582986/' },
   ],
-  bmr: [{ label: 'Mifflin MD et al., Am J Clin Nutr 1990 — new predictive equation for resting energy expenditure' }],
+  bmr: [{ label: 'Mifflin MD et al., Am J Clin Nutr 1990 — new predictive equation for resting energy expenditure', url: 'https://pubmed.ncbi.nlm.nih.gov/2305711/' }],
   tdee: [
-    { label: 'Mifflin MD et al., Am J Clin Nutr 1990 — resting energy expenditure' },
+    { label: 'Mifflin MD et al., Am J Clin Nutr 1990 — resting energy expenditure', url: 'https://pubmed.ncbi.nlm.nih.gov/2305711/' },
     { label: 'Standard physical-activity multipliers (1.2 to 1.9)' },
   ],
   calorie: [
-    { label: 'Mifflin MD et al., Am J Clin Nutr 1990 — resting energy expenditure' },
+    { label: 'Mifflin MD et al., Am J Clin Nutr 1990 — resting energy expenditure', url: 'https://pubmed.ncbi.nlm.nih.gov/2305711/' },
     { label: 'Standard physical-activity multipliers (1.2 to 1.9)' },
   ],
   'body-fat': [{ label: 'Hodgdon & Beckett, US Navy circumference method (1984)' }],
@@ -72,17 +74,45 @@ export const CALCULATOR_SOURCES: Record<string, CalculatorSource[]> = {
     { label: 'WHO BMI bands for the healthy range check' },
   ],
   macros: [
-    { label: 'Morton RW et al., Br J Sports Med 2018 — protein intake and resistance-training gains' },
-    { label: 'ICMR-NIN, Dietary Guidelines for Indians' },
+    { label: 'Morton RW et al., Br J Sports Med 2018 — protein intake and resistance-training gains', url: 'https://pubmed.ncbi.nlm.nih.gov/28698222/' },
+    { label: 'ICMR-NIN, Dietary Guidelines for Indians', url: 'https://www.nin.res.in/dietaryguidelines/pdfjs/locale/DGI24thJune2024fin.pdf' },
   ],
   protein: [
-    { label: 'Morton RW et al., Br J Sports Med 2018 — 1.6 g/kg and above for resistance-trained gains' },
-    { label: 'ICMR-NIN, Dietary Guidelines for Indians and RDA tables' },
+    { label: 'Morton RW et al., Br J Sports Med 2018 — 1.6 g/kg and above for resistance-trained gains', url: 'https://pubmed.ncbi.nlm.nih.gov/28698222/' },
+    { label: 'ICMR-NIN, Dietary Guidelines for Indians and RDA tables', url: 'https://www.nin.res.in/rdabook/brief_note.pdf' },
   ],
   'water-intake': [{ label: 'EFSA / NASEM adequate-intake reviews for total water — used as a sanity range' }],
+  'indian-food': [
+    { label: 'ICMR-NIN, Indian Food Composition Tables 2017: energy, protein, carbohydrate, fat and fibre per 100 g', url: 'https://nin.res.in/ebooks/IFCT2017.pdf' },
+    { label: 'Cooking fat at 9 kcal per gram and sugar at 4 kcal per gram; soya chunks from a typical pack label' },
+  ],
 };
 
 export const CALCULATOR_PAGES: CalculatorPage[] = [
+  {
+    slug: 'indian-food',
+    name: 'Indian food',
+    title: 'Indian Food Calorie and Protein Calculator',
+    description:
+      'Add up calories and protein in roti, dal, rice, poha, idli, paneer and more. Portions are given in grams of atta or dry dal, so you can match your own plate.',
+    h1: 'Indian food calorie calculator',
+    intro:
+      'Tap what you ate and see the calories, protein, carbs, fat and fibre add up. Each portion is given in grams of atta, dry dal or raw rice, because that is what decides the calories, not the size of the bowl. Your plate stays saved on this device.',
+    formula: 'Weight of each raw ingredient (g) ÷ 100 × its value per 100 g, added up',
+    facts: [
+      'Water changes the weight of cooked dal, rice and roti but not their calories',
+      'One teaspoon of ghee or oil is about 45 kcal, so count it separately if your portion has more than the one listed',
+      'Half portions work: use the minus and plus buttons, which move in steps of half',
+      'Home recipes vary, so treat a day total as an estimate and watch your weight trend over two to three weeks',
+    ],
+    faqs: [
+      { q: 'How many calories are in 1 roti?', a: 'About 96 kcal for a medium roti made from 30 g of atta without ghee, 64 kcal for a small one from 20 g and 128 kcal for a large one from 40 g.' },
+      { q: 'How do I know how much dal is in my katori?', a: 'Weigh the dry dal once before cooking and divide by the number of people. The calculator uses 30 g of dry dal for one katori. If yours is 45 g, enter one and a half.' },
+      { q: 'Why are these numbers different from other apps?', a: 'Most differences come from portion size and from whether the weight is raw or cooked. Here every portion states its raw weight, and the values per 100 g come from the Indian Food Composition Tables published by ICMR-NIN.' },
+      { q: 'Does it save what I eat?', a: 'Only in your own browser, so the plate is still there when you come back. Nothing is uploaded, and Clear plate removes it.' },
+    ],
+    keywords: ['Indian food calorie calculator', 'Indian food calories chart', 'roti calories', 'dal calories', 'poha calories', 'Indian food protein calculator'],
+  },
   {
     slug: 'bmi',
     name: 'BMI',
@@ -178,11 +208,11 @@ export const CALCULATOR_PAGES: CalculatorPage[] = [
     name: 'Body fat',
     title: 'Body Fat Percentage Calculator — Estimate Without Callipers',
     description:
-      'Free body fat calculator. Estimate your body fat percentage and lean mass from height, weight, age and sex — no callipers or scan needed.',
+      'Free body fat calculator. Estimate your body fat percentage and lean mass from height, neck and waist (plus hips for women) with a tape measure.',
     h1: 'Body Fat Calculator',
     intro:
       'Body fat percentage answers what BMI cannot: how much of your weight is fat and how much is everything else. Two people at the same BMI can sit ten points apart here.',
-    formula: 'Estimated from BMI, age and sex (Deurenberg), then lean mass = weight − fat mass',
+    formula: 'US Navy tape method: height, neck and waist (plus hips for women), then lean mass = weight − fat mass',
     facts: [
       'Essential fat — 2–5% men, 10–13% women',
       'Athletic — 6–13% men, 14–20% women',

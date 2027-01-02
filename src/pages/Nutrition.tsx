@@ -85,6 +85,10 @@ export default function Nutrition() {
           <Link to="/calculators/protein" className="font-semibold text-primary hover:underline">
             protein calculator
           </Link>
+          , then add up your plate with the{' '}
+          <Link to="/calculators/indian-food" className="font-semibold text-primary hover:underline">
+            Indian food calculator
+          </Link>
           .
         </p>
       </Section>

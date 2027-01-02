@@ -13,6 +13,7 @@
  */
 import { readFileSync, writeFileSync, mkdirSync } from 'fs';
 import { join, dirname } from 'path';
+import { build } from 'esbuild';
 
 const DIST = 'dist';
 const SITE = 'https://fitsmart.space';
@@ -75,6 +76,7 @@ const ROUTES = [
       { href: '/calculators/protein', label: 'Protein Calculator' },
       { href: '/calculators/calorie', label: 'Calorie Calculator' },
       { href: '/calculators/water-intake', label: 'Water Intake Calculator' },
+      { href: '/calculators/indian-food', label: 'Indian Food Calorie Calculator' },
     ],
     faq: [
       { question: 'What is the difference between BMR and TDEE?', answer: 'BMR is the calories your body burns at complete rest. TDEE is BMR multiplied by an activity factor, so it estimates what you burn in a normal day including training. TDEE is the number to build a calorie target on.' },
@@ -188,7 +190,7 @@ const ROUTES = [
     title: 'Body Fat Percentage Calculator — No Callipers Needed',
     keywords: 'body fat percentage calculator, body fat calculator, US Navy body fat calculator, lean mass calculator, body composition calculator',
     description:
-      'Free body fat calculator. Estimate your body fat percentage and lean mass from height, weight, age and sex — no callipers or scan needed.',
+      'Free body fat calculator. Estimate your body fat percentage and lean mass from height, neck and waist (plus hips for women) with a tape measure.',
     h1: 'Body Fat Calculator',
     intro:
       'Body fat percentage answers what BMI cannot: how much of your weight is fat and how much is everything else. Two people at the same BMI can sit ten points apart here. This calculator uses the US Navy tape-measurement method — one of the most accessible accurate estimates without specialist equipment.',
@@ -295,6 +297,15 @@ const ROUTES = [
     h1: 'Evidence-Based Nutrition Guides',
     intro:
       'Nutrition explained without the fads: how to set your macros, build a calorie deficit that you can actually sustain, get enough protein, plan meals around your schedule, and understand which supplements are worth the money and which are not.',
+    linksHeading: 'Indian food guides',
+    links: [
+      { href: '/calculators/indian-food', label: 'Indian food calorie calculator' },
+      { href: '/blog/roti-calories-protein', label: 'Calories in 1 roti' },
+      { href: '/blog/dal-protein-per-katori', label: 'Dal protein chart' },
+      { href: '/blog/poha-calories-protein', label: 'Poha calories per plate' },
+      { href: '/blog/protein-in-indian-foods', label: 'Protein in Indian foods' },
+      { href: '/blog/indian-veg-diet-plan-muscle-gain', label: 'Veg diet plan for muscle gain' },
+    ],
     sections: [
       { h2: 'Topics covered', points: [
         'How to calculate and set a calorie deficit that is sustainable for 12+ weeks',
@@ -433,7 +444,6 @@ const ROUTES = [
     links: [
       { href: '/blog/progressive-overload-guide', label: "The Beginner's Guide to Progressive Overload" },
       { href: '/blog/calories-you-need', label: 'How Many Calories Do You Actually Need?' },
-      { href: '/blog/indian-diet-muscle-gain', label: 'A Balanced Indian Diet Plan for Muscle Gain' },
       { href: '/blog/mobility-desk-posture', label: '5 Mobility Drills to Fix Desk Posture' },
       { href: '/blog/hiit-vs-steady-state', label: 'HIIT vs Steady-State Cardio: Which Burns More Fat?' },
       { href: '/blog/sleep-fitness-tool', label: 'Sleep: The Most Underrated Fitness Tool' },
@@ -464,16 +474,6 @@ const ROUTES = [
     h1: 'How Many Calories Do You Actually Need?',
     intro:
       'Most calorie estimates are either too low (crash-diet territory) or too high (maintenance or above). The right number depends on your BMR — the calories your body burns at rest — multiplied by your actual activity level to get your TDEE. This article demystifies both numbers, shows you how to calculate your personal maintenance calorie target, and explains how to set a deficit or surplus that produces results you can actually sustain beyond a few weeks.',
-  },
-  {
-    path: '/blog/indian-diet-muscle-gain',
-    title: 'A Balanced Indian Diet Plan for Muscle Gain — FitSmart',
-    keywords: 'Indian diet for muscle gain, high protein Indian diet, vegetarian muscle diet India, Indian diet plan muscle building, Indian diet bodybuilding',
-    description:
-      'High-protein, vegetarian-friendly meals built around everyday Indian grocery staples — dal, paneer, curd and eggs — to support steady lean muscle growth.',
-    h1: 'A Balanced Indian Diet Plan for Muscle Gain',
-    intro:
-      'Building muscle on an Indian diet is straightforward once you know which everyday ingredients are high in protein. Dal, paneer, curd, eggs, soya, chickpeas and peanuts are all excellent sources — affordable, widely available and easy to combine into high-protein meals without relying on imported supplements. This guide builds a practical daily meal plan around these staples, hitting the 1.6 to 2.2 g of protein per kg bodyweight that research identifies as the range for maximising muscle growth.',
   },
   {
     path: '/blog/mobility-desk-posture',
@@ -738,6 +738,7 @@ const ROUTES = [
       { href: '/calculators/protein', label: 'Protein calculator' },
       { href: '/calculators/calorie', label: 'Calorie calculator' },
       { href: '/calculators/water-intake', label: 'Water intake calculator' },
+      { href: '/calculators/indian-food', label: 'Indian food calorie calculator' },
       { href: '/workouts', label: 'Workout plans' },
       { href: '/exercises', label: 'Exercises by muscle group' },
       { href: '/programs', label: 'Training programs' },
@@ -859,7 +860,7 @@ const NAV =
   '<a href="/accessibility">Accessibility</a> · ' +
   '<a href="/bmi-calculator-for-indians.html">BMI for Indians</a> · ' +
   '<a href="/fitness-guidelines-reference.html">Guidelines Reference</a> · ' +
-  '<a href="/protein-for-vegetarians-india.html">Protein for Vegetarians</a>' +
+  '<a href="/calculators/indian-food">Indian food calories</a>' +
   '</nav>';
 
 const esc = (s) =>
@@ -871,8 +872,31 @@ const template = readFileSync(join(DIST, 'index.html'), 'utf-8');
 // HTML a crawler gets before any JavaScript runs carries the whole article, not
 // just the one-paragraph intro written by hand in ROUTES above.
 const contentSrc = readFileSync('src/data/content.ts', 'utf-8');
-const blogStart = contentSrc.indexOf('export const blogPosts: BlogPost[] = [') + 'export const blogPosts: BlogPost[] = ['.length - 1;
-const BLOG_POSTS = eval(contentSrc.slice(blogStart, contentSrc.indexOf('\n];', blogStart) + 2));
+// The articles now compute their tables from data/indianFoods.ts, so this file is
+// bundled and run instead of having its text evaluated.
+const loadData = async (entry) => {
+  const out = await build({
+    entryPoints: [entry],
+    bundle: true,
+    write: false,
+    format: 'esm',
+    platform: 'neutral',
+    alias: { '@': join(process.cwd(), 'src') },
+    logLevel: 'error',
+  });
+  return import(`data:text/javascript;base64,${Buffer.from(out.outputFiles[0].contents).toString('base64')}`);
+};
+const { blogPosts: BLOG_POSTS } = await loadData('src/data/content.ts');
+const { blogMeta: BLOG_META, HEALTH_NOTE, IFCT_NOTE, lastChanged } = await loadData('src/data/blogMeta.ts');
+const { indianFoods: FOODS, nutrientsFor } = await loadData('src/data/indianFoods.ts');
+for (const post of BLOG_POSTS) {
+  if (!BLOG_META[post.slug]) throw new Error(`prerender: no blogMeta entry for ${post.slug}`);
+  for (const l of BLOG_META[post.slug].related) {
+    const m = l.to.match(/^\/blog\/(.+)$/);
+    if (m && !BLOG_POSTS.some((p) => p.slug === m[1])) throw new Error(`prerender: ${post.slug} links to missing ${l.to}`);
+  }
+}
+if (new Set(BLOG_POSTS.map((p) => p.id)).size !== BLOG_POSTS.length) throw new Error('prerender: duplicate blog post id');
 if (BLOG_POSTS.length < 6) throw new Error(`prerender: only ${BLOG_POSTS.length} blog posts parsed from content.ts`);
 
 /**
@@ -1023,13 +1047,31 @@ for (const page of CALC_PAGES) {
     ROUTES.push(route);
   }
   route.sections = [...(route.sections || []), ...(page.extra || []).map((e) => ({ h2: e.heading, points: e.points }))];
+  if (page.slug === 'indian-food') {
+    // The same list the calculator shows, so a crawler reads the numbers too.
+    for (const group of new Set(FOODS.map((f) => f.group))) {
+      route.sections.push({
+        h2: `${group}: calories and protein`,
+        points: FOODS.filter((f) => f.group === group).map((f) => {
+          const v = nutrientsFor(f.recipe);
+          return `${f.name} (${f.serving}): ${Math.round(v.kcal)} kcal, ${v.protein.toFixed(1)} g protein`;
+        }),
+      });
+    }
+  }
   const sources = CALC_SOURCES[page.slug];
-  if (sources?.length) route.sections.push({ h2: 'Sources and method', points: sources.map((s) => s.label) });
+  if (sources?.length) route.sections.push({ h2: 'Sources and method', points: sources });
   route.links = [
     ...(route.links || []),
     ...CALC_PAGES.filter((c) => c.slug !== page.slug).map((c) => ({ href: `/calculators/${c.slug}`, label: `${c.name} calculator` })),
   ];
   route.linksHeading = route.linksHeading || 'Other calculators';
+  if (page.slug === 'indian-food') {
+    route.links.unshift(
+      ...BLOG_META['roti-calories-protein'].related.filter((l) => l.to.startsWith('/blog/')).map((l) => ({ href: l.to, label: l.label })),
+      { href: '/blog/roti-calories-protein', label: 'Calories in 1 roti' },
+    );
+  }
 }
 
 const workoutsSrc = readFileSync('src/data/workouts.ts', 'utf-8');
@@ -1144,7 +1186,7 @@ for (const post of BLOG_POSTS) {
       keywords: post.tags.join(', '),
       description: post.excerpt,
       h1: post.title,
-      intro: post.body?.[0]?.paragraphs?.[0] || post.excerpt,
+      intro: post.excerpt,
     });
     for (const target of [blogRoute, sitemapRoute]) {
       if (target?.links && !target.links.some((l) => l.href === path)) target.links.push({ href: path, label: post.title });
@@ -1157,6 +1199,16 @@ sitemapRoute.links.push(
   ...MUSCLE_GROUPS.map((m) => ({ href: `/exercises/${m.key}`, label: `${m.label} exercises` })),
 );
 
+// Hand-written blog routes and generated ones both get the FAQ schema and the
+// same onward links the article shows.
+for (const post of BLOG_POSTS) {
+  const route = ROUTES.find((r) => r.path === `/blog/${post.slug}`);
+  if (post.faqs) route.faq = post.faqs;
+  route.links = BLOG_META[post.slug].related.map((l) => ({ href: l.to, label: l.label }));
+  route.linksHeading = 'Read or use next';
+  route.lastmod = lastChanged(post);
+}
+
 const exercisesRoute = ROUTES.find((r) => r.path === '/exercises');
 if (!exercisesRoute) throw new Error('prerender: no /exercises route');
 exercisesRoute.sections = MUSCLE_GROUPS.map((group) => ({
@@ -1166,16 +1218,36 @@ exercisesRoute.sections = MUSCLE_GROUPS.map((group) => ({
 exercisesRoute.linksHeading = 'Guides by muscle group';
 exercisesRoute.links = MUSCLE_GROUPS.map((group) => ({ href: `/exercises/${group.key}`, label: `${group.label} exercises: form cues, sets and reps` }));
 
+// A point is plain text, or { label, url } for a source with a page to open.
+const pointHtml = (p) => {
+  if (typeof p === 'string') return esc(p);
+  return p.url ? `<a href="${esc(p.url)}" rel="noopener">${esc(p.label)}</a>` : esc(p.label);
+};
+
+const cell = 'padding:8px 12px;border-bottom:1px solid #ddd;text-align:left';
+const tableHtml = (t) =>
+  `<div style="overflow-x:auto"><table style="border-collapse:collapse;font-size:15px;min-width:520px"><caption style="text-align:left;font-weight:600;padding:8px 0">${esc(t.caption)}</caption>` +
+  `<thead><tr>${t.head.map((h) => `<th scope="col" style="${cell}">${esc(h)}</th>`).join('')}</tr></thead>` +
+  `<tbody>${t.rows.map((r) => `<tr>${r.map((c, i) => (i ? `<td style="${cell}">${esc(c)}</td>` : `<th scope="row" style="${cell}">${esc(c)}</th>`)).join('')}</tr>`).join('')}</tbody></table></div>`;
+
 const articleHtml = (route) => {
   const post = route.path.startsWith('/blog/') && BLOG_POSTS.find((p) => `/blog/${p.slug}` === route.path);
   if (!post?.body?.length) return '';
-  return post.body
-    .map(
-      (s) =>
-        `<h2 style="font-size:22px;margin:30px 0 10px">${esc(s.heading)}</h2>` +
-        s.paragraphs.map((t) => `<p style="font-size:16px;line-height:1.7;color:#333">${esc(t)}</p>`).join(''),
-    )
-    .join('');
+  const h2 = (t) => `<h2 style="font-size:22px;margin:30px 0 10px">${esc(t)}</h2>`;
+  const para = (t) => `<p style="font-size:16px;line-height:1.7;color:#333">${esc(t)}</p>`;
+  const day = (d) => `<time datetime="${d}">${new Date(d).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' })}</time>`;
+  const { sources } = BLOG_META[post.slug];
+  return (
+    `<p style="font-size:14px;color:#666">By ${esc(post.author)}, ${day(post.date)}${post.updated ? `, updated ${day(post.updated)}` : ''}</p>` +
+    post.body.map((s) => h2(s.heading) + s.paragraphs.map(para).join('') + (s.table ? tableHtml(s.table) : '')).join('') +
+    (post.faqs ? h2('Common questions') + post.faqs.map((f) => `<h3 style="font-size:17px;margin:18px 0 6px">${esc(f.question)}</h3>${para(f.answer)}`).join('') : '') +
+    (sources
+      ? h2('Sources') +
+        `<ul style="font-size:15px;line-height:1.6;padding-left:20px">${sources.map((s) => `<li>${pointHtml(s)}</li>`).join('')}</ul>` +
+        (sources.some((s) => s.url.includes('IFCT2017')) ? para(IFCT_NOTE) : '')
+      : '') +
+    para(HEALTH_NOTE)
+  );
 };
 
 // path -> h1, so a nested route (e.g. /programs/:slug) can name its parent
@@ -1216,6 +1288,7 @@ function pageSchema(route) {
       headline: post.title,
       description: post.excerpt,
       datePublished: post.date,
+      dateModified: lastChanged(post),
       author: { '@type': 'Person', name: post.author },
       publisher: {
         '@type': 'Organization',
@@ -1289,7 +1362,7 @@ for (const route of ROUTES) {
   const sectionsHtml = (route.sections || [])
     .map((s) =>
       `<h2 style="font-size:20px;margin:28px 0 10px">${esc(s.h2)}</h2>` +
-      `<ul style="font-size:15px;line-height:1.6;color:#444;padding-left:20px">${s.points.map((p) => `<li>${esc(p)}</li>`).join('')}</ul>`,
+      `<ul style="font-size:15px;line-height:1.6;color:#444;padding-left:20px">${s.points.map((p) => `<li>${pointHtml(p)}</li>`).join('')}</ul>`,
     )
     .join('');
   // Plain-text points can't link anywhere. /calculators listed its six
@@ -1342,7 +1415,6 @@ console.log(`\nPrerender complete: ${count} routes`);
 const EXTRA_STATIC_PAGES = [
   '/bmi-calculator-for-indians.html',
   '/fitness-guidelines-reference.html',
-  '/protein-for-vegetarians-india.html',
 ];
 
 const priorityFor = (path) => {
@@ -1357,13 +1429,19 @@ const priorityFor = (path) => {
 const changefreqFor = (path) =>
   path === '/blog' ? 'daily' : /^\/(privacy|terms|cookies|disclaimer|accessibility)$/.test(path) ? 'yearly' : 'monthly';
 
-const today = new Date().toISOString().slice(0, 10);
+// Only articles have a real "last changed" date. Stamping every page with the
+// build date said all of them changed on every deploy, which teaches a crawler
+// to ignore the field, so pages without a known date leave it out.
+const lastmodByPath = Object.fromEntries(
+  ROUTES.map((r) => [r.path, r.lastmod || r.published]).filter(([, d]) => d),
+);
 const sitemap =
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
   [...ROUTES.filter((r) => !r.noindex).map((r) => r.path), ...EXTRA_STATIC_PAGES]
     .map(
       (path) =>
-        `  <url><loc>${SITE}${path === '/' ? '/' : path}</loc><lastmod>${today}</lastmod>` +
+        `  <url><loc>${SITE}${path === '/' ? '/' : path}</loc>` +
+        (lastmodByPath[path] ? `<lastmod>${lastmodByPath[path]}</lastmod>` : '') +
         `<changefreq>${changefreqFor(path)}</changefreq><priority>${priorityFor(path)}</priority></url>`,
     )
     .join('\n') +

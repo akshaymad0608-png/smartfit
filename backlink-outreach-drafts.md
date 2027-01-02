@@ -95,7 +95,7 @@ Source and a couple of other guideline numbers (protein intake, BMI cutoffs) her
 
 A lot of "how much protein do I need" advice online is written assuming you eat meat/eggs, which doesn't help much if you don't. The target itself doesn't change with diet — 0.8g/kg/day sedentary baseline, 1.2-2.0g/kg/day if you train (ACSM) — what changes is the food list. Soya chunks (~52g protein/100g dry), paneer (~18g/100g), dal and rajma (~8-9g/100g cooked) and curd/milk get you there without any powder.
 
-I put together a page with the actual gram counts for common Indian vegetarian foods and a sample day that hits ~80g: **fitsmart.space/protein-for-vegetarians-india.html**
+I put together a page with the actual gram counts for common Indian vegetarian foods and a sample day that hits ~80g: **fitsmart.space/blog/how-much-protein-per-day-india**
 
 ## Quora — vegetarian protein
 
@@ -116,7 +116,7 @@ For a 70kg person training, that's 84-140g/day. The highest-density vegetarian s
 
 A day combining dal + paneer + curd + milk realistically gets a non-athlete to 70-85g without supplementing.
 
-I put together a full breakdown with a sample day and a free calculator to get your exact number based on your weight and training load: [fitsmart.space/protein-for-vegetarians-india.html](https://fitsmart.space/protein-for-vegetarians-india.html)
+I put together a full breakdown with a sample day and a free calculator to get your exact number based on your weight and training load: [fitsmart.space/blog/how-much-protein-per-day-india](https://fitsmart.space/blog/how-much-protein-per-day-india)
 
 ---
 

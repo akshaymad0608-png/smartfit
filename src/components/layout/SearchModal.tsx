@@ -13,9 +13,13 @@ interface SearchModalProps {
 type Entry = { label: string; href: string; group: string };
 
 const quickLinks: Entry[] = [
-  { label: 'BMI Calculator', href: '/calculators#bmi', group: 'Calculators' },
-  { label: 'TDEE Calculator', href: '/calculators#tdee', group: 'Calculators' },
-  { label: 'Macro Calculator', href: '/calculators#macros', group: 'Calculators' },
+  { label: 'BMI Calculator', href: '/calculators/bmi', group: 'Calculators' },
+  { label: 'TDEE Calculator', href: '/calculators/tdee', group: 'Calculators' },
+  { label: 'Macro Calculator', href: '/calculators/macros', group: 'Calculators' },
+  { label: 'Indian Food Calorie Calculator', href: '/calculators/indian-food', group: 'Calculators' },
+  { label: 'Calories in 1 roti', href: '/blog/roti-calories-protein', group: 'Blog' },
+  { label: 'Dal protein chart', href: '/blog/dal-protein-per-katori', group: 'Blog' },
+  { label: 'Poha calories', href: '/blog/poha-calories-protein', group: 'Blog' },
   { label: 'AI Workout Generator', href: '/ai-coach', group: 'AI Coach' },
   { label: '30-Day Challenge', href: '/programs', group: 'Programs' },
 ];

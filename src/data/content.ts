@@ -1,4 +1,6 @@
 import type { BlogPost, Faq, Program, Stat } from '@/types';
+import { foodPosts } from './foodPosts';
+import { rawProteinTable, servingProteinTable, vegDayTable, vegProteinTable } from './foodTables';
 
 // Every number here must be one an answer engine can quote as fact without
 // FitSmart being unable to back it up. "250,000+ Active members" and
@@ -11,7 +13,7 @@ import type { BlogPost, Faq, Program, Stat } from '@/types';
 // data/workouts.ts, and the "free, no sign-up" claim already made honestly
 // elsewhere on the site (About, Home intro).
 export const stats: Stat[] = [
-  { label: 'Health calculators', value: 9, suffix: '' },
+  { label: 'Health calculators', value: 10, suffix: '' },
   { label: 'Training programs', value: 4, suffix: '' },
   { label: 'Workout plans', value: 6, suffix: '' },
   { label: 'Free to use', value: 100, suffix: '%' },
@@ -1586,46 +1588,6 @@ export const blogPosts: BlogPost[] = [
     ],
   },
   {
-    id: 'b3',
-    title: 'A Balanced Indian Diet Plan for Muscle Gain',
-    slug: 'indian-diet-muscle-gain',
-    excerpt:
-      'High-protein, vegetarian-friendly meals built around everyday Indian ingredients to support lean growth.',
-    date: '2026-06-28',
-    readMinutes: 8,
-    author: 'Akshay Mahajan',
-    category: 'Nutrition',
-    tags: ['Indian diet', 'muscle gain', 'protein'],
-    image: '/images/blog/indian-diet-muscle-gain.jpg',
-    body: [
-      {
-        heading: 'Most muscle-gain advice assumes you eat meat',
-        paragraphs: [
-          "A lot of fitness content defaults to chicken breast and whey as the entire protein strategy, which is a problem for the roughly 500 million vegetarians in India who are following that same generic advice and wondering why it doesn't quite fit. The target itself doesn't change with diet — muscle doesn't care where the amino acids came from — but the food list absolutely does.",
-        ],
-      },
-      {
-        heading: 'The number that actually matters: protein, not the source',
-        paragraphs: [
-          "For muscle gain specifically, the range worth aiming for is roughly 1.6-2.2g of protein per kg of body weight per day (higher end if you're in a calorie surplus and training hard). For a 70kg person, that's 112-154g daily — a number that sounds intimidating until you look at what Indian vegetarian staples actually provide.",
-          'Paneer gives about 18g of protein per 100g. Dry soya chunks are the most concentrated vegetarian source available, at roughly 52g per 100g. Dal, rajma and chana provide 7-9g per 100g cooked. Curd, milk and peanuts round out the rest. None of these are exotic or expensive — the ingredients were already there, they just need to be counted with a target in mind instead of eaten on habit.',
-        ],
-      },
-      {
-        heading: 'A sample day built entirely from Indian staples',
-        paragraphs: [
-          'Breakfast: a glass of milk with a handful of peanuts or almonds. Lunch: a bowl of dal, a portion of paneer sabzi, roti and rice. Mid-afternoon: a cup of curd or a soya-chunk snack. Dinner: rajma or chana with roti. That combination alone lands around 70-85g of protein before counting the smaller amounts already present in the grains and vegetables — enough to cover most training-day targets for a moderately active person without any protein powder.',
-        ],
-      },
-      {
-        heading: 'The meal-timing myth worth dropping',
-        paragraphs: [
-          "The idea of a narrow 'anabolic window' right after training — where protein has to be consumed within 30-60 minutes or the workout is wasted — has been walked back significantly by more recent research. Total protein intake across the day, spread reasonably evenly across meals, matters far more than hitting a tight post-workout deadline. That's good news for anyone on a typical Indian meal schedule that doesn't always line up neatly with gym timing.",
-        ],
-      },
-    ],
-  },
-  {
     id: 'b4',
     title: '5 Mobility Drills to Fix Desk Posture',
     slug: 'mobility-desk-posture',
@@ -1755,6 +1717,7 @@ export const blogPosts: BlogPost[] = [
     excerpt:
       "A fully vegetarian day of eating that reaches 100g+ of protein from dal, paneer, soya, curd and sattu, with portions and a simple weekly rhythm.",
     date: "2026-10-17",
+    updated: "2026-12-31",
     readMinutes: 7,
     author: 'Akshay Mahajan',
     category: "Nutrition",
@@ -1770,8 +1733,9 @@ export const blogPosts: BlogPost[] = [
       },
       {
         heading: "Protein in the foods you already buy",
+        table: vegProteinTable,
         paragraphs: [
-          "These are approximate values per 100 g, and they vary by brand and by whether the food is raw or cooked. Paneer is around 18 g. Dry soya chunks are the most concentrated vegetarian source at roughly 50 g, before soaking. Cooked dals, rajma and chana give about 7 to 9 g. Roasted chana, peanuts and sattu flour sit between about 20 and 25 g in dry form. Curd gives 3 to 4 g, and hung curd or Greek-style curd roughly double that. A glass of milk has about 6 to 8 g. Wheat roti gives about 3 g each.",
+          "These are approximate values per 100 g, and they vary by brand and by whether the food is raw or cooked. Paneer is around 18 g. Dry soya chunks are the most concentrated vegetarian source at roughly 50 g, before soaking. Cooked dals, rajma and chana give about 5 to 9 g, depending on how much water is in them. Roasted chana, peanuts and sattu flour sit between about 19 and 25 g in dry form. Curd gives 3 to 4 g, and hung curd or Greek-style curd roughly double that. A glass of milk has about 6 to 8 g. Wheat roti gives about 3 g each.",
           "The point of knowing these numbers is that soya chunks, sattu and peanuts are cheap per gram of protein, while paneer is more expensive but easy to eat in large amounts."
         ],
       },
@@ -1791,6 +1755,13 @@ export const blogPosts: BlogPost[] = [
         ],
       },
       {
+        heading: "Do you need protein right after training?",
+        paragraphs: [
+          "The idea that a workout is wasted unless you eat protein within 30 to 60 minutes is outdated. Total protein over the day, spread fairly evenly across meals, matters far more. That suits an Indian meal schedule, which does not always line up with gym timing.",
+          "If you train in the evening, dinner is your post-workout meal. If you train before breakfast, a glass of milk or sattu beforehand and chilla or paneer afterwards is enough."
+        ],
+      },
+      {
         heading: "Calories, timing and what to track",
         paragraphs: [
           "To gain muscle you usually need to eat slightly above maintenance, around 200 to 300 kcal a day. Use the TDEE calculator on this site to find your maintenance number and add a small surplus. Weigh yourself weekly and aim for 0.25 to 0.5 kg of gain a month if you are an experienced lifter, a little faster if you are new.",
@@ -1806,6 +1777,7 @@ export const blogPosts: BlogPost[] = [
     excerpt:
       "How much protein is in dal, paneer, rajma, eggs, chicken, curd, soya and more, in per-100g and per-serving terms, so you can count it without an app.",
     date: "2026-10-17",
+    updated: "2026-12-31",
     readMinutes: 6,
     author: 'Akshay Mahajan',
     category: "Nutrition",
@@ -1821,8 +1793,9 @@ export const blogPosts: BlogPost[] = [
       },
       {
         heading: "Vegetarian staples (approximate, per 100 g)",
+        table: rawProteinTable,
         paragraphs: [
-          "Paneer: about 18 g. Dry soya chunks: about 50 g. Dry dal such as moong, masoor or toor: about 22 to 25 g. Cooked rajma or chole: about 8 to 9 g. Besan (gram flour): about 22 g. Sattu flour: about 20 g. Peanuts: about 25 g. Tofu: about 8 g. Oats: about 12 to 13 g.",
+          "Paneer: about 19 g. Dry soya chunks: about 50 g. Dry dal such as moong, masoor or toor: about 22 to 24 g. Cooked rajma or chole: about 8 to 9 g. Besan (gram flour): about 22 g. Sattu flour: about 20 g. Peanuts: about 24 g. Tofu: about 8 g. Oats: about 12 to 13 g.",
           "Dairy: curd is about 3 to 4 g per 100 g, hung curd is about 8 to 10 g, and milk is about 3.4 g per 100 ml."
         ],
       },
@@ -1835,8 +1808,9 @@ export const blogPosts: BlogPost[] = [
       },
       {
         heading: "Per serving, which is what you actually eat",
+        table: servingProteinTable,
         paragraphs: [
-          "A katori of cooked dal is around 7 to 9 g. A 100 g portion of paneer sabzi is 15 to 18 g. Two rotis give about 6 g. A glass of milk gives 6 to 8 g and a bowl of curd about 5 g. Two chillas made from besan can give 12 to 15 g. A scoop of whey protein powder usually lists 20 to 25 g on the label.",
+          "A katori of cooked dal made from 30 g of dry dal is around 6.5 to 7 g. A 100 g portion of paneer sabzi is 15 to 18 g. Two rotis give about 6 g. A glass of milk gives 6 to 8 g and a bowl of curd about 5 g. Two chillas made from besan can give 12 to 15 g. A scoop of whey protein powder usually lists 20 to 25 g on the label.",
           "Use these as building blocks. A normal Indian thali with dal, paneer, roti and curd already provides 30 to 40 g of protein."
         ],
       },
@@ -2050,7 +2024,7 @@ export const blogPosts: BlogPost[] = [
     ],
   },
   {
-    id: "b19",
+    id: "b13",
     title: "1500 Calorie Indian Diet Plan: A Full Day of Meals (Veg and Non-Veg)",
     slug: "1500-calorie-indian-diet-plan",
     excerpt:
@@ -2112,7 +2086,7 @@ export const blogPosts: BlogPost[] = [
     ],
   },
   {
-    id: "b20",
+    id: "b14",
     title: "High-Protein Diet on a Budget for Hostel Students in India",
     slug: "high-protein-diet-hostel-budget-india",
     excerpt:
@@ -2168,7 +2142,7 @@ export const blogPosts: BlogPost[] = [
     ],
   },
   {
-    id: "b21",
+    id: "b15",
     title: "BMI vs Body Fat for Indians: Why a Normal BMI Can Still Be Unhealthy",
     slug: "bmi-vs-body-fat-for-indians",
     excerpt:
@@ -2217,22 +2191,28 @@ export const blogPosts: BlogPost[] = [
     ],
   },
   {
-    id: "b22",
+    id: "b16",
     title: "How Much Protein Do You Need a Day? A Guide for Indian Diets",
     slug: "how-much-protein-per-day-india",
     excerpt:
       "How many grams of protein you need a day for health, fat loss and muscle gain, with a simple per-meal plan for vegetarian and non-vegetarian Indian diets.",
     date: "2026-11-09",
+    updated: "2026-12-31",
     readMinutes: 6,
     author: 'Akshay Mahajan',
     category: "Nutrition",
     tags: ["nutrition", "protein", "indian diet", "muscle gain"],
     image: "/images/blog/indian-diet-muscle-gain.jpg",
+    faqs: [
+      { question: "How much protein does a vegetarian need per day?", answer: "The same as anyone else of the same weight and activity: about 0.8 g per kg if you do not train, and about 1.6 to 2.2 g per kg if you lift weights. Being vegetarian changes which foods you use to reach it." },
+      { question: "Can vegetarians get enough protein without powder?", answer: "Yes. Dal, paneer, soya chunks, curd, milk, chana and rajma can cover most targets when each main meal has one of them. Powder is a convenience for days when food falls short." },
+      { question: "What is the highest-protein vegetarian food in India?", answer: "Dry soya chunks, at about 52 g of protein per 100 g on a typical pack label. Peanuts and dry dals come next at roughly 21 to 24 g, then paneer at about 19 g." },
+    ],
     body: [
       {
         heading: "The short answer",
         paragraphs: [
-          "The general recommended intake for healthy adults is about 0.8 g of protein per kg of bodyweight a day. That is the amount to avoid deficiency, not an ideal for people who train. If you lift weights or want to lose fat without losing muscle, research supports about 1.6 to 2.2 g per kg.",
+          "The general recommended intake for healthy adults is about 0.8 g of protein per kg of bodyweight a day. ICMR-NIN sets it at 0.83 g for Indian adults. That is the amount to avoid deficiency, not an ideal for people who train. If you lift weights or want to lose fat without losing muscle, research supports about 1.6 to 2.2 g per kg.",
           "For a 70 kg adult that is about 56 g at the general level and about 112 to 154 g if you train hard. The protein calculator on FitSmart turns your weight and goal into a daily target."
         ],
       },
@@ -2249,6 +2229,20 @@ export const blogPosts: BlogPost[] = [
           "Divide your daily target by three or four meals. For a 100 g target that is roughly 25 to 30 g per main meal, and 10 to 15 g from snacks.",
           "Vegetarian options: moong dal chilla with curd, paneer bhurji, rajma or chole with roti, soya chunks curry, sprouts, sattu drink, milk and peanuts. Non-vegetarian options: eggs, chicken curry, fish, and egg curry.",
           "Our protein-in-Indian-foods chart lists grams per 100 g so you can build meals that add up."
+        ],
+      },
+      {
+        heading: "Protein in common vegetarian foods, per serving",
+        table: vegProteinTable,
+        paragraphs: [
+          "Use this table to build a vegetarian day. Pick one row for each main meal, add milk or curd, and count the roti and rice you already eat."
+        ],
+      },
+      {
+        heading: "A vegetarian day with about 80 g of protein",
+        table: vegDayTable,
+        paragraphs: [
+          "This is ordinary home food with no powder. It covers the general recommendation for almost anyone, and the 1.6 g per kg level for someone who weighs about 50 kg. If your target is higher, add soya chunks, a second portion of dal or more paneer."
         ],
       },
       {
@@ -2784,4 +2778,5 @@ export const blogPosts: BlogPost[] = [
       },
     ],
   },
+  ...foodPosts,
 ];

@@ -20,11 +20,12 @@ const columns = [
   {
     title: 'Calculators',
     links: [
-      { label: 'BMI Calculator', href: '/calculators#bmi' },
-      { label: 'BMR & TDEE', href: '/calculators#tdee' },
-      { label: 'Body Fat', href: '/calculators#bodyfat' },
-      { label: 'Macros', href: '/calculators#macros' },
-      { label: 'Water Intake', href: '/calculators#water' },
+      { label: 'BMI Calculator', href: '/calculators/bmi' },
+      { label: 'TDEE', href: '/calculators/tdee' },
+      { label: 'Body Fat', href: '/calculators/body-fat' },
+      { label: 'Macros', href: '/calculators/macros' },
+      { label: 'Indian Food Calories', href: '/calculators/indian-food' },
+      { label: 'Water Intake', href: '/calculators/water-intake' },
     ],
   },
   {

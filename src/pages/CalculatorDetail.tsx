@@ -6,6 +6,7 @@ import { Card } from '@/components/ui/Card';
 import { Reveal } from '@/components/motion/Reveal';
 import { PageTransition } from '@/components/motion/PageTransition';
 import { CalculatorSuite } from '@/features/calculators/CalculatorSuite';
+import { IndianFoodCalculator } from '@/features/calculators/IndianFoodCalculator';
 import {
   CALCULATOR_PAGES,
   CALCULATOR_SOURCES,
@@ -66,7 +67,11 @@ export default function CalculatorDetail() {
 
       <Section spacing="md">
         <Reveal>
-          <CalculatorSuite initialTab={CALCULATOR_TAB[page.slug] ?? 'body'} />
+          {page.slug === 'indian-food' ? (
+            <IndianFoodCalculator />
+          ) : (
+            <CalculatorSuite initialTab={CALCULATOR_TAB[page.slug] ?? 'body'} />
+          )}
         </Reveal>
 
         <div className="mt-14 grid gap-6 lg:grid-cols-2">
@@ -143,12 +148,25 @@ export default function CalculatorDetail() {
             <Card className="mt-14 p-6">
               <h2 className="font-bold text-heading">Sources and method</h2>
               <p className="mt-2 text-sm text-muted">
-                The numbers on this page come from published methods, not from a black box. Check the
-                working yourself:
+                The numbers on this page come from published methods, not from a black box. Check
+                the working yourself:
               </p>
               <ul className="mt-3 list-disc space-y-1.5 pl-5 text-sm text-body">
                 {CALCULATOR_SOURCES[page.slug].map((s) => (
-                  <li key={s.label}>{s.label}</li>
+                  <li key={s.label}>
+                    {s.url ? (
+                      <a
+                        href={s.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="underline underline-offset-2 hover:text-primary"
+                      >
+                        {s.label}
+                      </a>
+                    ) : (
+                      s.label
+                    )}
+                  </li>
                 ))}
               </ul>
               <p className="mt-4 text-xs text-muted">
@@ -163,9 +181,9 @@ export default function CalculatorDetail() {
         <div className="mt-10 flex items-start gap-3 rounded-2xl border border-line bg-surface-muted p-5">
           <Calculator size={18} className="mt-0.5 shrink-0 text-muted" />
           <p className="text-sm text-muted">
-            FitSmart calculators use established formulas (Mifflin-St Jeor, Deurenberg body fat,
-            Devine ideal weight). They give reliable estimates but are not a substitute for
-            professional medical assessment.
+            {page.slug === 'indian-food'
+              ? 'These are estimates for home cooking, not lab results. If you manage diabetes, kidney disease or another condition with diet, follow the plan from your doctor or dietitian.'
+              : 'FitSmart calculators use established formulas (Mifflin-St Jeor, U.S. Navy body fat, Devine ideal weight). They give reliable estimates but are not a substitute for professional medical assessment.'}
           </p>
         </div>
       </Section>
